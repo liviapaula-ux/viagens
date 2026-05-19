@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iFood Viagens 2026 - Dashboard de Benefícios</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Transições suaves e ajustes de scrollbar */
+    .transition-all {
+      transition-property: all;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 200ms;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 font-sans antialiased">
+
+  <!-- Premium Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-3">
+        <!-- Compass Icon SVG -->
+        <div class="p-2.5 bg-red-600 rounded-xl text-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-xl font-bold tracking-tight text-slate-900">iFood Viagens 2026</h1>
+            <span class="bg-red-50 text-red-700 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-red-200">
+              Dashboard Estratégico
+            </span>
+          </div>
+          <p class="text-xs text-slate-500">Benchmark Comparativo & Roadmap de Evolução de Benefícios</p>
+        </div>
+      </div>
+      
+      <!-- Navegação por Abas -->
+      <nav class="flex space-x-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+        <button id="btn-tab-matrix" onclick="switchTab('matrix')" class="px-4 py-2 text-sm font-medium rounded-lg transition-all bg-white text-slate-900 shadow-sm">
+          Matriz Comparativa
+        </button>
+        <button id="btn-tab-roadmap" onclick="switchTab('roadmap')" class="px-4 py-2 text-sm font-medium rounded-lg transition-all text-slate-600 hover:text-slate-950 hover:bg-white/50">
+          Roadmap Q3/26 - 2027
+        </button>
+        <button id="btn-tab-roi" onclick="switchTab('roi')" class="px-4 py-2 text-sm font-medium rounded-lg transition-all text-slate-600 hover:text-slate-950 hover:bg-white/50">
+          Simulador de Impacto (ROI)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    
+    <!-- TOP META-INFO CARDS -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-4">
+        <div class="p-3 bg-red-50 text-red-600 rounded-xl">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div>
+          <p class="text-sm font-medium text-slate-500">Pioneirismo Tech BR</p>
+          <h3 class="text-xl font-bold text-slate-900 mt-1">Liderança Isolada</h3>
+          <p class="text-xs text-slate-500 mt-1">
+            Nenhum concorrente direto no mercado de tecnologia brasileiro oferece benefícios dedicados de viagem.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-4">
+        <div class="p-3 bg-indigo-50 text-indigo-600 rounded-xl">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+        </div>
+        <div>
+          <p class="text-sm font-medium text-slate-500">Tendência LSA Global</p>
+          <h3 className="text-xl font-bold text-slate-900 mt-1" style="font-size: 1.25rem; font-weight: 700; margin-top: 4px;">64% das Empresas</h3>
+          <p class="text-xs text-slate-500 mt-1">
+            Adotam carteiras flexíveis de despesas (Lifestyle Spending Accounts) como modelo padrão moderno.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-4">
+        <div class="p-3 bg-emerald-50 text-emerald-600 rounded-xl">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div>
+          <p class="text-sm font-medium text-slate-500">Retorno de Retenção</p>
+          <h3 class="text-xl font-bold text-slate-900 mt-1">Payback em 6-12m</h3>
+          <p class="text-xs text-slate-500 mt-1">
+            O custo de implementação das melhorias se paga rapidamente através do controlo de rotatividade.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: MATRIZ COMPARATIVA -->
+    <div id="section-matrix" class="space-y-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Matriz de Benefícios & Gaps</h2>
+            <p class="text-sm text-slate-500">Compare detalhadamente o iFood com os benchmarks nacionais e internacionais.</p>
+          </div>
+          
+          <!-- Filtros Dinâmicos -->
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-filter-all" onclick="filterMatrix('all')" class="px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all bg-slate-900 text-white border-slate-900">
+              Todos os Itens
+            </button>
+            <button id="btn-filter-gap" onclick="filterMatrix('gap')" class="px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all bg-white text-slate-600 border-slate-200 hover:bg-slate-50">
+              🔍 Gaps do iFood (Oportunidades)
+            </button>
+            <button id="btn-filter-strength" onclick="filterMatrix('strength')" class="px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all bg-white text-slate-600 border-slate-200 hover:bg-slate-50">
+              ⭐ Diferenciais do iFood
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabela -->
+        <div class="mt-6 overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100/75 border-b border-slate-200">
+                <th class="p-4 text-xs font-bold uppercase tracking-wider text-slate-500 w-1/4">Benefício / Recurso</th>
+                <th class="p-4 text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50/50 w-1/5 text-center border-x border-red-100">
+                  iFood (Atual)
+                </th>
+                <th class="p-4 text-xs font-bold uppercase tracking-wider text-slate-500 w-1/6 text-center">Tech BR</th>
+                <th class="p-4 text-xs font-bold uppercase tracking-wider text-slate-500 w-1/6 text-center">Banking BR</th>
+                <th class="p-4 text-xs font-bold uppercase tracking-wider text-slate-500 w-1/6 text-center">Tech Global</th>
+                <th class="p-4 text-xs font-bold uppercase tracking-wider text-slate-500 w-1/6 text-center">LSA Global</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-body" class="divide-y divide-slate-150 bg-white">
+              
+              <!-- Row 1: Carteira de Viagens dedicada -->
+              <tr data-tag="strength" class="hover:bg-slate-50/50 transition-colors group">
+                <td class="p-4">
+                  <span class="text-xs font-semibold text-slate-400 block mb-0.5">Financeiro & Flexibilidade</span>
+                  <span class="font-semibold text-slate-900 text-sm">Carteira de Viagens dedicada</span>
+                  <p class="text-xs text-slate-400 mt-1 max-w-xs leading-relaxed hidden sm:block">Permite alocar e converter pontos de forma transparente no app de benefícios corporativos.</p>
+                </td>
+                <td class="p-4 bg-red-50/20 border-x border-red-100/50 text-center">
+                  <div class="flex flex-col items-center justify-center gap-1.5">
+                    <span class="text-emerald-600 font-bold">✓</span>
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100">Pontos 1:1 convertíveis</span>
+                  </div>
+                </td>
+                <td class="p-4 text-center text-slate-500 text-xs">✕<br>Não oferece</td>
+                <td class="p-4 text-center text-slate-500 text-xs bg-slate-50/20">✕<br>Não oferece (foco cliente)</td>
+                <td class="p-4 text-center text-slate-500 text-xs">✕<br>Não oferece</td>
+                <td class="p-4 text-center text-slate-500 text-xs bg-slate-50/20">
+                  <span class="text-emerald-600 font-bold">✓</span><br>Modelo LSA Padrão
+                </td>
+              </tr>
+
+              <!-- Row 2: Salas VIP -->
+              <tr data-tag="gap" class="hover:bg-slate-50/50 transition-colors group">
+                <td class="p-4">
+                  <span class="text-xs font-semibold text-slate-400 block mb-0.5">Conforto & Premium</span>
+                  <span class="font-semibold text-slate-900 text-sm">Acesso a Salas VIP (Lounges)</span>
+                  <p class="text-xs text-slate-400 mt-1 max-w-xs leading-relaxed hidden sm:block">Acesso a lounges em aeroportos através de parcerias com LoungeKey ou Priority Pass.</p>
+                </td>
+                <td class="p-4 bg-red-50/20 border-x border-red-100/50 text-center">
+                  <div class="flex flex-col items-center justify-center gap-1.5">
+                    <span class="text-gray-400">✕</span>
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Não oferece</span>
+                  </div>
+                </td>
+                <td class="p-4 text-center text-slate-500 text-xs">✕<br>Não oferece</td>
+                <td class="p-4 text-center text-slate-500 text-xs bg-slate-50/20">
+                  <span class="text-emerald-600 font-bold">✓</span><br>Ilimitado (BTG / Santander)
+                </td>
+                <td class="p-4 text-center text-slate-500 text-xs">✕<br>Não oferece</td>
+                <td class="p-4 text-center text-slate-500 text-xs bg-slate-50/20">✕<br>Não oferece</td>
+              </tr>
+
+              <!-- Row 3: Seguro de Viagem -->
+              <tr data-tag="gap" class="hover:bg-slate-50/50 transition-colors group">
+                <td class="p-4">
+                  <span class="text-xs font-semibold text-slate-400 block mb-0.5">Segurança</span>
+                  <span class="font-semibold text-slate-900 text-sm">Seguro de Viagem corporativo</span>
+                  <p class="text-xs text-slate-400 mt-1 max-w-xs leading-relaxed hidden sm:block">Proteção de saúde, bagagem e imprevistos durante deslocações nacionais e internacionais.</p>
+                </td>
+                <td class="p-4 bg-red-50/20 border-x border-red-100/50 text-center">
+                  <div class="flex flex-col items-center justify-center gap-1.5">
+                    <span class="text-gray-400">✕</span>
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Não oferece</span>
+                  </div>
+                </td>
+                <td class="p-4 text-center text-slate-500 text-xs">✕<br>Não oferece</td>
+                <td class="p-4 text-center text-slate-500 text-xs bg-slate-50/20">
+                  <span class="text-emerald-600 font-bold">✓</span><br>Coberturas até US$ 500k
+                </td>
+                <td class="p-4 text-center text-slate-500 text-xs">✕<br>Não oferece</td>
+                <td class="p-4 text-center text-slate-500 text-xs bg-slate-50/20">
+                  <span class="text-amber-500 font-bold">!</span><br>Configurável
+                </td>
+              </tr>
+
+              <!-- Row 4: IOF Diferenciado -->
+              <tr data-tag="gap" class="hover:bg-slate-50/50 transition-colors group">
+                <td class="p-4">
+                  <span class="text-xs font-semibold text-slate-400 block mb-0.5">Financeiro & Flexibilidade</span>
+                  <span class="font-semibold text-slate-900 text-sm">Câmbio & IOF Reduzido</span>
+                  <p class="text-xs text-slate-400 mt-1 max-w-xs leading-relaxed hidden sm:block">Economia substancial em transações internacionais com taxas de IOF reduzidas.</p>
+                </td>
+                <td class="p-4 bg-red-50/20 border-x border-red-100/50 text-center">
+                  <div class="flex flex-col items-center justify-center gap-1.5">
+                    <span class="text-gray-400">✕</span>
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">6,38% padrão</span>
+                  </div>
+                </td>
+                <td class="p-4 text-center text-slate-500 text-xs">✕<br>Não oferece</td>
+                <td class="p-4 text-center text-slate-500 text-xs bg-slate-50/20">
+                  <span class="text-emerald-600 font-bold">✓</span><br>IOF a 1,1% (BTG)
+                </td>
+                <td class="p-4 text-center text-slate-500 text-xs">✕<br>Não oferece</td>
+                <td class="p-4 text-center text-slate-500 text-xs bg-slate-50/20">✕<br>Não oferece</td>
+              </tr>
+
+              <!-- Row 5: Concierge -->
+              <tr data-tag="gap" class="hover:bg-slate-50/50 transition-colors group">
+                <td class="p-4">
+                  <span class="text-xs font-semibold text-slate-400 block mb-0.5">Serviço</span>
+                  <span class="font-semibold text-slate-900 text-sm">Serviço de Concierge 24h</span>
+                  <p class="text-xs text-slate-400 mt-1 max-w-xs leading-relaxed hidden sm:block">Suporte especializado para reservas, emergências e roteiros personalizados em viagem.</p>
+                </td>
+                <td class="p-4 bg-red-50/20 border-x border-red-100/50 text-center">
+                  <div class="flex flex-col items-center justify-center gap-1.5">
+                    <span class="text-gray-400">✕</span>
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Não oferece</span>
+                  </div>
+                </td>
+                <td class="p-4 text-center text-slate-500 text-xs">✕<br>Não oferece</td>
+                <td class="p-4 text-center text-slate-500 text-xs bg-slate-50/20">
+                  <span class="text-emerald-600 font-bold">✓</span><br>Via WhatsApp / Telefone
+                </td>
+                <td class="p-4 text-center text-slate-500 text-xs">✕<br>Não oferece</td>
+                <td class="p-4 text-center text-slate-500 text-xs bg-slate-50/20">✕<br>Não oferece</td>
+              </tr>
+
+              <!-- Row 6: Limites Diários -->
+              <tr data-tag="core" class="hover:bg-slate-50/50 transition-colors group">
+                <td class="p-4">
+                  <span class="text-xs font-semibold text-slate-400 block mb-0.5">Logística & Regras</span>
+                  <span class="font-semibold text-slate-900 text-sm">Limites Diários de Refeições</span>
+                  <p class="text-xs text-slate-400 mt-1 max-w-xs leading-relaxed hidden sm:block">Políticas bem definidas com limites por refeição para evitar desperdícios.</p>
+                </td>
+                <td class="p-4 bg-red-50/20 border-x border-red-100/50 text-center">
+                  <div class="flex flex-col items-center justify-center gap-1.5">
+                    <span class="text-amber-500 font-bold">!</span>
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-100">Uso livre de pontos</span>
+                  </div>
+                </td>
+                <td class="p-4 text-center text-slate-500 text-xs">✕<br>Não se aplica</td>
+                <td class="p-4 text-center text-slate-500 text-xs bg-slate-50/20">✕<br>Não se aplica</td>
+                <td class="p-4 text-center text-slate-500 text-xs">
+                  <span class="text-emerald-600 font-bold">✓</span><br>$75/dia (Microsoft)
+                </td>
+                <td class="p-4 text-center text-slate-500 text-xs bg-slate-50/20">
+                  <span class="text-amber-500 font-bold">!</span><br>Regra da empresa
+                </td>
+              </tr>
+
+              <!-- Row 7: Cashback / Milhas -->
+              <tr data-tag="gap" class="hover:bg-slate-50/50 transition-colors group">
+                <td class="p-4">
+                  <span class="text-xs font-semibold text-slate-400 block mb-0.5">Fidelização</span>
+                  <span class="font-semibold text-slate-900 text-sm">Cashback / Acúmulo de Milhas</span>
+                  <p class="text-xs text-slate-400 mt-1 max-w-xs leading-relaxed hidden sm:block">Possibilidade de acumular milhas aéreas ou cashback ao efetuar compras no benefício.</p>
+                </td>
+                <td class="p-4 bg-red-50/20 border-x border-red-100/50 text-center">
+                  <div class="flex flex-col items-center justify-center gap-1.5">
+                    <span class="text-gray-400">✕</span>
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Não integrado</span>
+                  </div>
+                </td>
+                <td class="p-4 text-center text-slate-500 text-xs">✕<br>Não oferece</td>
+                <td class="p-4 text-center text-slate-500 text-xs bg-slate-50/20">
+                  <span class="text-emerald-600 font-bold">✓</span><br>Retornos de 5% a 9%
+                </td>
+                <td class="p-4 text-center text-slate-500 text-xs">✕<br>Não oferece</td>
+                <td class="p-4 text-center text-slate-500 text-xs bg-slate-50/20">
+                  <span class="text-amber-500 font-bold">!</span><br>Conforme plataforma
+                </td>
+              </tr>
+
+              <!-- Row 8: Flexibilidade -->
+              <tr data-tag="strength" class="hover:bg-slate-50/50 transition-colors group">
+                <td class="p-4">
+                  <span class="text-xs font-semibold text-slate-400 block mb-0.5">Financeiro & Flexibilidade</span>
+                  <span class="font-semibold text-slate-900 text-sm">Flexibilidade & Autonomia</span>
+                  <p class="text-xs text-slate-400 mt-1 max-w-xs leading-relaxed hidden sm:block">O colaborador decide exatamente onde e como gastar de acordo com a sua preferência.</p>
+                </td>
+                <td class="p-4 bg-red-50/20 border-x border-red-100/50 text-center">
+                  <div class="flex flex-col items-center justify-center gap-1.5">
+                    <span class="text-emerald-600 font-bold">✓</span>
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100">Altíssima (Pontos livres)</span>
+                  </div>
+                </td>
+                <td class="p-4 text-center text-slate-500 text-xs">✕<br>Sem benefício</td>
+                <td class="p-4 text-center text-slate-500 text-xs bg-slate-50/20">
+                  <span class="text-amber-500 font-bold">!</span><br>Foco em canais fechados
+                </td>
+                <td class="p-4 text-center text-slate-500 text-xs">
+                  <span class="text-amber-500 font-bold">!</span><br>Reembolso tradicional
+                </td>
+                <td class="p-4 text-center text-slate-500 text-xs bg-slate-50/20">
+                  <span class="text-emerald-600 font-bold">✓</span><br>Altíssima (LSA)
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- In-depth Gap Analysis -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="p-1.5 bg-red-100 text-red-600 rounded-lg">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+            </span>
+            <h3 class="font-bold text-slate-900 text-md">Gaps Identificados vs. Banking & Global</h3>
+          </div>
+          <div class="space-y-4">
+            <div class="flex gap-3">
+              <span class="text-amber-500 mt-0.5">⚠️</span>
+              <div>
+                <h4 class="text-sm font-semibold text-slate-900">Ausência de Conforto Premium (Salas VIP)</h4>
+                <p class="text-xs text-slate-500 mt-0.5">O Banking brasileiro oferece acessos ilimitados que geram alto valor percebido de status para lideranças.</p>
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <span class="text-amber-500 mt-0.5">⚠️</span>
+              <div>
+                <h4 class="text-sm font-semibold text-slate-900">Risco em Viagem (Seguros)</h4>
+                <p class="text-xs text-slate-500 mt-0.5">A falta de seguro corporativo básico integrado expõe o colaborador a riscos médicos no exterior.</p>
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <span class="text-amber-500 mt-0.5">⚠️</span>
+              <div>
+                <h4 class="text-sm font-semibold text-slate-900">Perda de Eficiência Cambial (IOF)</h4>
+                <p class="text-xs text-slate-500 mt-0.5">O BTG oferece 1,1% de IOF, gerando uma poupança de 81% sobre o modelo padrão do iFood.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="p-1.5 bg-emerald-100 text-emerald-600 rounded-lg">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+            <h3 class="font-bold text-slate-900 text-md">Fortalezas do Modelo iFood</h3>
+          </div>
+          <div class="space-y-4">
+            <div class="flex gap-3">
+              <span class="text-emerald-500 mt-0.5">⭐</span>
+              <div>
+                <h4 class="text-sm font-semibold text-slate-900">Conversão de Pontos 1:1 Transparente</h4>
+                <p class="text-xs text-slate-500 mt-0.5">Sistema previsível e sem taxas escondidas, o colaborador compreende de imediato o saldo real disponível.</p>
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <span class="text-emerald-500 mt-0.5">⭐</span>
+              <div>
+                <h4 class="text-sm font-semibold text-slate-900">Autonomia Total de Alocação</h4>
+                <p class="text-xs text-slate-500 mt-0.5">Escolha livre entre passagens, hotéis, residências, aluguel de carros sem processos de reembolso morosos.</p>
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <span class="text-emerald-500 mt-0.5">⭐</span>
+              <div>
+                <h4 class="text-sm font-semibold text-slate-900">Vanguarda do Ecossistema de Benefícios</h4>
+                <p class="text-xs text-slate-500 mt-0.5">Compatível com Apple/Google Pay e com mais de 11 milhões de estabelecimentos físicos pela bandeira Elo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: ROADMAP DE EVOLUÇÃO -->
+    <div id="section-roadmap" class="space-y-6 hidden">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="max-w-2xl">
+          <h2 class="text-lg font-bold text-slate-900">Roadmap Sugerido de Evolução</h2>
+          <p class="text-sm text-slate-500">Desenvolvimento faseado focado em fechar gaps com baixo custo de implementação e alto ganho de perceção de valor.</p>
+        </div>
+
+        <!-- Linha de tempo vertical -->
+        <div class="mt-8 relative border-l border-slate-200 ml-4 md:ml-8 space-y-12 pb-6">
+          
+          <!-- Phase 1 -->
+          <div class="relative pl-8 md:pl-12">
+            <div class="absolute -left-3.5 md:-left-4 top-1.5 w-7 h-7 rounded-full bg-emerald-600 border-4 border-white flex items-center justify-center text-[10px] text-white font-bold">1</div>
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+              <span class="bg-emerald-50 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full border border-emerald-200 self-start">
+                Fase 1 - Rápida Implementação (Q3 2026)
+              </span>
+              <span class="text-xs text-slate-500">Investimento Estimado: Baixo</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mt-2">Seguro de Viagem Básico & Milhas</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Ativação automática de seguro de viagem básico em parceria com grandes seguradoras (Porto Seguro/Allianz) sem custo direto para o colaborador. Integração via API para acúmulo paralelo nos programas LATAM Pass, Smiles e TudoAzul.
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="bg-slate-100 text-slate-700 text-xs font-medium px-2.5 py-1 rounded-md">Seguro Morte/Invalidez: R$ 50k-100k</span>
+              <span class="bg-slate-100 text-slate-700 text-xs font-medium px-2.5 py-1 rounded-md">Despesas Médicas: R$ 10k-30k</span>
+              <span class="bg-slate-100 text-slate-700 text-xs font-medium px-2.5 py-1 rounded-md">Custo: R$ 5 a R$ 15 por viagem</span>
+            </div>
+          </div>
+
+          <!-- Phase 2 -->
+          <div class="relative pl-8 md:pl-12">
+            <div class="absolute -left-3.5 md:-left-4 top-1.5 w-7 h-7 rounded-full bg-indigo-600 border-4 border-white flex items-center justify-center text-[10px] text-white font-bold">2</div>
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+              <span class="bg-indigo-50 text-indigo-800 text-xs font-semibold px-3 py-1 rounded-full border border-indigo-200 self-start">
+                Fase 2 - Diferenciação de Conforto (Q4 2026)
+              </span>
+              <span class="text-xs text-slate-500">Investimento Estimado: Médio</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mt-2">Acesso Premium a Salas VIP & Concierge Básico</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Lançamento de vouchers anuais de Lounge (4 a 8 acessos por pessoa) via app iFood Benefícios, permitindo aos colaboradores desfrutar de conforto pré-embarque. Adição de canal de Concierge focado em suporte básico no horário comercial.
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="bg-slate-100 text-slate-700 text-xs font-medium px-2.5 py-1 rounded-md">LoungeKey / Priority Pass Vouchers</span>
+              <span class="bg-slate-100 text-slate-700 text-xs font-medium px-2.5 py-1 rounded-md">Custo por acesso: R$ 80 - 150</span>
+              <span class="bg-slate-100 text-slate-700 text-xs font-medium px-2.5 py-1 rounded-md">Ideal para Liderança / Colaboradores Chave</span>
+            </div>
+          </div>
+
+          <!-- Phase 3 -->
+          <div class="relative pl-8 md:pl-12">
+            <div class="absolute -left-3.5 md:-left-4 top-1.5 w-7 h-7 rounded-full bg-rose-600 border-4 border-white flex items-center justify-center text-[10px] text-white font-bold">3</div>
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+              <span class="bg-rose-50 text-rose-800 text-xs font-semibold px-3 py-1 rounded-full border border-rose-200 self-start">
+                Fase 3 - Ecossistema Integrado (H1 2027)
+              </span>
+              <span class="text-xs text-slate-500">Investimento Estimado: Alto</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mt-2">Plataforma "iFood Viagens" & Gamificação</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Integração total de reservas diretas dentro do aplicativo de multibenefícios iFood. Lançamento do programa de incentivo por economia (estilo Navan Rewards): o colaborador que reservar abaixo do orçamento sugerido ganha bónus em pontos na sua carteira.
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="bg-slate-100 text-slate-700 text-xs font-medium px-2.5 py-1 rounded-md">Gamificação de Custos (Win-Win)</span>
+              <span class="bg-slate-100 text-slate-700 text-xs font-medium px-2.5 py-1 rounded-md">Monetização B2B2C do Inventário</span>
+              <span class="bg-slate-100 text-slate-700 text-xs font-medium px-2.5 py-1 rounded-md">Checkout direto com Saldo de Pontos</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: SIMULADOR DE ROI -->
+    <div id="section-roi" class="space-y-6 hidden">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <h2 class="text-lg font-bold text-slate-900">Simulador de ROI & Retenção de Talentos</h2>
+        <p class="text-sm text-slate-500 mt-1">
+          Ajuste os indicadores da sua empresa para calcular a redução de custos com rotatividade (turnover) ao introduzir o iFood Viagens atualizado.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-6">
+          
+          <!-- Sliders Area (Esquerda) -->
+          <div class="lg:col-span-5 bg-slate-50 p-6 rounded-xl border border-slate-200/60 space-y-6">
+            
+            <!-- Slider 1 -->
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-bold text-slate-600 uppercase tracking-wider">Número de Colaboradores</label>
+                <span id="val-employees" class="text-sm font-extrabold text-slate-900">1.500</span>
+              </div>
+              <input
+                id="slider-employees"
+                type="range"
+                min="100"
+                max="10000"
+                step="50"
+                value="1500"
+                oninput="updateCalculations()"
+                class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-red-600"
+              />
+            </div>
+
+            <!-- Slider 2 -->
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-bold text-slate-600 uppercase tracking-wider">Rotatividade Anual (Turnover)</label>
+                <span id="val-turnover" class="text-sm font-extrabold text-slate-900">12%</span>
+              </div>
+              <input
+                id="slider-turnover"
+                type="range"
+                min="2"
+                max="40"
+                step="1"
+                value="12"
+                oninput="updateCalculations()"
+                class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-red-600"
+              />
+            </div>
+
+            <!-- Slider 3 -->
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-bold text-slate-600 uppercase tracking-wider">Custo Médio de Substituição</label>
+                <span id="val-replacement" class="text-sm font-extrabold text-slate-900">R$ 25.000</span>
+              </div>
+              <input
+                id="slider-replacement"
+                type="range"
+                min="5000"
+                max="100000"
+                step="1000"
+                value="25000"
+                oninput="updateCalculations()"
+                class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-red-600"
+              />
+              <span class="text-[10px] text-slate-400 block mt-1">Inclui recrutamento, onboarding e tempo de ramp-up técnico.</span>
+            </div>
+
+            <!-- Slider 4 -->
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-bold text-slate-600 uppercase tracking-wider">Redução Estimada no Turnover</label>
+                <span id="val-retention" class="text-sm font-extrabold text-slate-900">15%</span>
+              </div>
+              <input
+                id="slider-retention"
+                type="range"
+                min="5"
+                max="30"
+                step="1"
+                value="15"
+                oninput="updateCalculations()"
+                class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-red-600"
+              />
+            </div>
+
+            <!-- Slider 5 -->
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-bold text-slate-600 uppercase tracking-wider">% Colaboradores que viajam</label>
+                <span id="val-travelers" class="text-sm font-extrabold text-slate-900">20%</span>
+              </div>
+              <input
+                id="slider-travelers"
+                type="range"
+                min="5"
+                max="100"
+                step="5"
+                value="20"
+                oninput="updateCalculations()"
+                class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-red-600"
+              />
+            </div>
+
+          </div>
+
+          <!-- Resultados Dinâmicos (Direita) -->
+          <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              
+              <div class="p-4 rounded-xl border border-slate-200 bg-white">
+                <span class="text-[10px] uppercase font-bold text-slate-400 tracking-widest block">Perda de Talentos Atual</span>
+                <h4 id="out-lost-employees" class="text-lg font-bold text-slate-900 mt-1">180 pessoas / ano</h4>
+                <p id="out-turnover-cost" class="text-xs text-slate-500 mt-1">Custo total de rotatividade de R$ 4.500.000</p>
+              </div>
+
+              <div class="p-4 rounded-xl border border-slate-200 bg-white">
+                <span class="text-[10px] uppercase font-bold text-emerald-600 tracking-widest block">Perda Estimada Futura</span>
+                <h4 id="out-potential-lost" class="text-lg font-bold text-emerald-600 mt-1">153 pessoas / ano</h4>
+                <p id="out-gross-savings" class="text-xs text-slate-500 mt-1">Poupança bruta de R$ 675.000</p>
+              </div>
+
+              <div class="p-4 rounded-xl border border-slate-200 bg-white">
+                <span class="text-[10px] uppercase font-bold text-slate-400 tracking-widest block">Custo de Melhorias (Anual)</span>
+                <h4 id="out-improvement-cost" class="text-lg font-bold text-rose-600 mt-1">R$ 45.000</h4>
+                <p class="text-xs text-slate-500 mt-1">Estimado em seguro básico + vouchers de sala VIP limitados.</p>
+              </div>
+
+              <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/30">
+                <span class="text-[10px] uppercase font-bold text-emerald-700 tracking-widest block">Payback Estimado</span>
+                <h4 id="out-payback-months" class="text-xl font-extrabold text-emerald-800 mt-1">0.8 Meses</h4>
+                <p class="text-xs text-emerald-600 mt-1">Tempo necessário para reaver o investimento em melhorias.</p>
+              </div>
+
+            </div>
+
+            <!-- Caixa Premium de Destaque -->
+            <div class="bg-gradient-to-r from-red-600 to-red-700 p-6 rounded-xl text-white">
+              <p class="text-xs uppercase tracking-wider font-semibold opacity-90">Retorno Líquido do Investimento</p>
+              <h3 id="out-net-savings" class="text-3xl font-extrabold mt-1">R$ 630.000</h3>
+              <p class="text-xs mt-2 opacity-80 leading-relaxed">
+                Ao investir em coberturas básicas de seguros e vouchers pontuais de conforto para quem de facto viaja, o iFood reterá talentos valiosos, evitando a perda financeira no ciclo de rotatividade comum na indústria tecnológica.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Strategic Next Steps -->
+    <section class="mt-8 bg-white p-6 rounded-2xl border border-slate-200">
+      <h3 class="font-bold text-slate-900 text-lg">Direcionamento Estratégico</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
+        
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+          <span class="text-xs font-bold text-red-600 uppercase tracking-wide block mb-1">Passo 1: Validar Composição</span>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Iniciar pesquisas qualitativas com grupos focais de colaboradores para priorizar se o primeiro investimento deve focar em Seguro Viagem robusto ou no acúmulo de Milhas paralelo.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+          <span class="text-xs font-bold text-red-600 uppercase tracking-wide block mb-1">Passo 2: Seleção de Seguradoras</span>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Enviar solicitações de orçamento (RFPs) para a Porto Seguro, Allianz e SulAmérica para encontrar taxas vantajosas baseadas no volume do ecossistema iFood.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+          <span class="text-xs font-bold text-red-600 uppercase tracking-wide block mb-1">Passo 3: Parceria de Lounges</span>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Estruturar piloto de 6 meses distribuindo vouchers individuais do LoungeKey para executivos, medindo o aumento do NPS interno de benefícios de viagens.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-xs text-slate-400">
+    <p>© 19 de Maio de 2026 iFood Benefícios. Todos os direitos reservados. Uso Interno Confidencial.</p>
+  </footer>
+
+  <!-- Interactivity Scripts -->
+  <script>
+    // Configurações de Abas
+    function switchTab(tabId) {
+      // Esconder todas as abas
+      document.getElementById('section-matrix').classList.add('hidden');
+      document.getElementById('section-roadmap').classList.add('hidden');
+      document.getElementById('section-roi').classList.add('hidden');
+
+      // Remover classes ativas de todos os botões de abas
+      const btnIds = ['btn-tab-matrix', 'btn-tab-roadmap', 'btn-tab-roi'];
+      btnIds.forEach(id => {
+        const btn = document.getElementById(id);
+        btn.className = "px-4 py-2 text-sm font-medium rounded-lg transition-all text-slate-600 hover:text-slate-950 hover:bg-white/50";
+      });
+
+      // Mostrar aba ativa e aplicar classes de estilo ativo ao botão
+      if (tabId === 'matrix') {
+        document.getElementById('section-matrix').classList.remove('hidden');
+        document.getElementById('btn-tab-matrix').className = "px-4 py-2 text-sm font-medium rounded-lg transition-all bg-white text-slate-900 shadow-sm";
+      } else if (tabId === 'roadmap') {
+        document.getElementById('section-roadmap').classList.remove('hidden');
+        document.getElementById('btn-tab-roadmap').className = "px-4 py-2 text-sm font-medium rounded-lg transition-all bg-white text-slate-900 shadow-sm";
+      } else if (tabId === 'roi') {
+        document.getElementById('section-roi').classList.remove('hidden');
+        document.getElementById('btn-tab-roi').className = "px-4 py-2 text-sm font-medium rounded-lg transition-all bg-white text-slate-900 shadow-sm";
+        // Atualiza os cálculos assim que a aba abre para garantir corretude
+        updateCalculations();
+      }
+    }
+
+    // Filtros Dinâmicos na Matriz
+    function filterMatrix(tag) {
+      // Remover classes ativas de todos os botões de filtros
+      const filterBtns = {
+        'all': 'btn-filter-all',
+        'gap': 'btn-filter-gap',
+        'strength': 'btn-filter-strength'
+      };
+
+      Object.keys(filterBtns).forEach(key => {
+        const btn = document.getElementById(filterBtns[key]);
+        btn.className = "px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all bg-white text-slate-600 border-slate-200 hover:bg-slate-50";
+      });
+
+      // Aplicar estilo ativo ao botão selecionado
+      const activeBtn = document.getElementById(filterBtns[tag]);
+      if (tag === 'all') {
+        activeBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all bg-slate-900 text-white border-slate-900";
+      } else if (tag === 'gap') {
+        activeBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all bg-amber-600 text-white border-amber-600";
+      } else if (tag === 'strength') {
+        activeBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all bg-emerald-600 text-white border-emerald-600";
+      }
+
+      // Filtrar as linhas da tabela
+      const rows = document.querySelectorAll('#matrix-body tr');
+      rows.forEach(row => {
+        const rowTag = row.getAttribute('data-tag');
+        if (tag === 'all' || rowTag === tag) {
+          row.classList.remove('hidden');
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+    }
+
+    // Lógica e Cálculos de ROI
+    function updateCalculations() {
+      // Obter valores dos sliders
+      const employees = parseInt(document.getElementById('slider-employees').value);
+      const turnover = parseInt(document.getElementById('slider-turnover').value);
+      const replacementCost = parseInt(document.getElementById('slider-replacement').value);
+      const retentionImprovement = parseInt(document.getElementById('slider-retention').value);
+      const travelersPercentage = parseInt(document.getElementById('slider-travelers').value);
+
+      // Atualizar indicadores visuais ao lado de cada slider
+      document.getElementById('val-employees').innerText = employees.toLocaleString('pt-PT');
+      document.getElementById('val-turnover').innerText = turnover + '%';
+      document.getElementById('val-replacement').innerText = 'R$ ' + replacementCost.toLocaleString('pt-PT');
+      document.getElementById('val-retention').innerText = retentionImprovement + '%';
+      document.getElementById('val-travelers').innerText = travelersPercentage + '%';
+
+      // Executar fórmulas
+      const currentLostEmployees = Math.round(employees * (turnover / 100));
+      const currentTurnoverCost = currentLostEmployees * replacementCost;
+      
+      const potentialLostEmployees = Math.round(currentLostEmployees * (1 - (retentionImprovement / 100)));
+      const futureTurnoverCost = potentialLostEmployees * replacementCost;
+      const grossSavings = currentTurnoverCost - futureTurnoverCost;
+
+      const activeTravelers = Math.round(employees * (travelersPercentage / 100));
+      const estimatedInsuranceCost = activeTravelers * 2 * 15; // R$ 15 por viagem, média de 2 viagens ao ano
+      const estimatedLoungeVouchers = activeTravelers * 120; // R$ 120 por acesso ao lounge
+      const totalImplementationCost = estimatedInsuranceCost + estimatedLoungeVouchers;
+
+      const netSavings = grossSavings - totalImplementationCost;
+      
+      // Payback em meses (mínimo de 0.5 meses para evitar divisões por zero ou valores irrealistas)
+      const divider = (grossSavings / 12) || 1;
+      const paybackMonths = Math.max(0.1, Math.round((totalImplementationCost / divider) * 10) / 10);
+
+      // Atualizar campos de resultados no painel
+      document.getElementById('out-lost-employees').innerText = currentLostEmployees.toLocaleString('pt-PT') + ' pessoas / ano';
+      document.getElementById('out-turnover-cost').innerText = 'Custo total de rotatividade de R$ ' + currentTurnoverCost.toLocaleString('pt-PT');
+      document.getElementById('out-potential-lost').innerText = potentialLostEmployees.toLocaleString('pt-PT') + ' pessoas / ano';
+      document.getElementById('out-gross-savings').innerText = 'Poupança bruta de R$ ' + grossSavings.toLocaleString('pt-PT');
+      document.getElementById('out-improvement-cost').innerText = 'R$ ' + totalImplementationCost.toLocaleString('pt-PT');
+      document.getElementById('out-payback-months').innerText = paybackMonths + (paybackMonths === 1 ? ' Mês' : ' Meses');
+      document.getElementById('out-net-savings').innerText = 'R$ ' + netSavings.toLocaleString('pt-PT');
+    }
+
+    // Inicialização ao carregar o ecossistema da página
+    window.onload = function() {
+      updateCalculations();
+    };
+  </script>
+</body>
+</html>
